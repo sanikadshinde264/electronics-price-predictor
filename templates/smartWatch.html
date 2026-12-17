@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Prediction Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/formStyle.css') }}">
+    <style>label.radioText { display: inline; margin: 0 16px 0 4px; }</style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Smart Watch Price Prediction</h2>
+        <form id="pricePredictionForm" action="/smartwatch-price-result">
+            <div class="form-row">
+                <div class="form-column">
+                    <label for="name">Brand: <span>*</span></label>
+                    <select class="form-control" id="name" name="name" required>
+                        <option value="">Select Brand</option>
+                        {% for name in name %}
+                        <option value="{{ name }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+        
+                    <label for="voice_calling_yes">Voice Calling: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="voice_calling_yes" name="voice_calling" value="1" required><label class="radioText" for="voice_calling_yes">Yes</label>
+                        <input type="radio" id="voice_calling_no" name="voice_calling" value="0"><label class="radioText" for="voice_calling_no">No</label>
+                    </div>        
+                <label for="touch_yes">Touch: <span>*</span></label>
+                <div class="radio-group">
+                    <input type="radio" id="touch_yes" name="touch" value="1" required><label class="radioText" for="touch_yes">Yes</label>
+                    <input type="radio" id="touch_no" name="touch" value="0"><label class="radioText" for="touch_no">No</label>
+                </div>       
+                <label for="gps_yes">GPS: <span>*</span></label>
+                <div class="radio-group">
+                    <input type="radio" id="gps_yes" name="gps" value="1" required><label class="radioText" for="gps_yes">Yes</label>
+                    <input type="radio" id="gps_no" name="gps" value="0"><label class="radioText" for="gps_no">No</label>
+                </div>
+       
+                    <label for="wifi_yes">Wi-Fi: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="wifi_yes" name="wifi" value="1" required><label class="radioText" for="wifi_yes">Yes</label>
+                        <input type="radio" id="wifi_no" name="wifi" value="0"><label class="radioText" for="wifi_no">No</label>
+                    </div>  
+        
+                    <label for="blood_pressure_monitor_yes">Blood Pressure Monitor: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="blood_pressure_monitor_yes" name="blood_pressure_monitor" value="1" required><label class="radioText" for="blood_pressure_monitor_yes">Yes</label>
+                        <input type="radio" id="blood_pressure_monitor_no" name="blood_pressure_monitor" value="0"><label class="radioText" for="blood_pressure_monitor_no">No</label>
+                    </div>  
+                    <label for="step_count_yes">Step Count: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="step_count_yes" name="step_count" value="1" required><label class="radioText" for="step_count_yes">Yes</label>
+                        <input type="radio" id="step_count_no" name="step_count" value="0"><label class="radioText" for="step_count_no">No</label>
+                    </div>  
+    
+                    <label for="stopwatch_yes">Stopwatch: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="stopwatch_yes" name="stopwatch" value="1" required><label class="radioText" for="stopwatch_yes">Yes</label>
+                        <input type="radio" id="stopwatch_no" name="stopwatch" value="0"><label class="radioText" for="stopwatch_no">No</label>
+                    </div>  
+
+                    <label for="alarm_clock_yes">Alarm Clock: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="alarm_clock_yes" name="alarm_clock" value="1" required><label class="radioText" for="alarm_clock_yes">Yes</label>
+                        <input type="radio" id="alarm_clock_no" name="alarm_clock" value="0"><label class="radioText" for="alarm_clock_no">No</label>
+                    </div>  
+                </div>
+        
+                <div class="form-column">
+                    <label for="ram_gb">RAM(GB): <span>*</span></label>
+                    <select class="form-control" id="ram_gb" name="ram_gb" required>
+                        <option value="">Select RAM</option>
+                        {% for ram_gb in ram_gb %}
+                        <option value="{{ ram_gb }}">{{ ram_gb }}</option>
+                        {% endfor %}
+                    </select>
+    
+                    <label for="heart_rate_monitor_yes">Heart Rate Monitor: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="heart_rate_monitor_yes" name="heart_rate_monitor" value="1" required><label class="radioText" for="heart_rate_monitor_yes">Yes</label>
+                        <input type="radio" id="heart_rate_monitor_no" name="heart_rate_monitor" value="0"><label class="radioText" for="heart_rate_monitor_no">No</label>
+                    </div>    
+                    <label for="dust_proof_yes">Dust Proof: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="dust_proof_yes" name="dust_proof" value="1" required><label class="radioText" for="dust_proof_yes">Yes</label>
+                        <input type="radio" id="dust_proof_no" name="dust_proof" value="0"><label class="radioText" for="dust_proof_no">No</label>
+                    </div>       
+                    <label for="water_resistance_yes">Water Resistance: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="water_resistance_yes" name="water_resistance" value="1" required><label class="radioText" for="water_resistance_yes">Yes</label>
+                        <input type="radio" id="water_resistance_no" name="water_resistance" value="0"><label class="radioText" for="water_resistance_no">No</label>
+                    </div>  
+    
+                    <label for="blood_oxygen_yes">Blood Oxygen: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="blood_oxygen_yes" name="blood_oxygen" value="1" required><label class="radioText" for="blood_oxygen_yes">Yes</label>
+                        <input type="radio" id="blood_oxygen_no" name="blood_oxygen" value="0"><label class="radioText" for="blood_oxygen_no">No</label>
+                    </div>  
+
+                    <label for="timer_yes">Timer: <span>*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" id="timer_yes" name="timer" value="1" required><label class="radioText" for="timer_yes">Yes</label>
+                        <input type="radio" id="timer_no" name="timer" value="0"><label class="radioText" for="timer_no">No</label>
+                    </div>  
+                </div>
+            </div>
+        
+            <!-- Submit Button -->
+            <button type="submit" id="submitButton">Submit</button>
+        </form>
+        
+    </div>
+    </body></html>
