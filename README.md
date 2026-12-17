@@ -31,9 +31,6 @@ The datasets are provided as CSV files in `dataset/`. Their original sources are
 - The refrigerator feature value `None` is kept as text rather than treated as missing.
 - Categorical values are encoded inside the model pipelines.
 
-## 📊 Exploratory Data Analysis (EDA)
-No EDA notebook is included in this repository yet.
-
 ## ⚙️ Feature Engineering
 The models use product specifications such as brand, RAM, storage, capacity and screen or camera details. Categorical features are one-hot encoded.
 
